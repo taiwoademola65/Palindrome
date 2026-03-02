@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+</head>
+
+<body>
+      <div style="display:none;" id="showError">Fill in the input</div>
+      <input id="userInput" type="text" placeholder="Enter the desired word">
+      <button id="btn">Check</button>
+      <div id="show">Result will show here</div>
+</body>
+<script>
+      const btnCheck = document.getElementById('btn')
+      btnCheck.addEventListener('click', () => {
+            //     alert('working')
+            if (userInput.value == '') {
+                  showError.style.display = 'block'
+                  show.innerHTML = `<div>Result will show here..</div>`
+            } else {
+                  showError.style.display = 'none'
+                  show.style.display = 'block'
+                  const convertedWord = (userInput.value).toLowerCase()
+                  const reversedWord = convertedWord.split('').reverse().join('')
+                  console.log(reversedWord);
+                  if (convertedWord === reversedWord) {
+                        show.innerHTML = ''
+                        show.innerHTML = `<p style="color: #00f;">${convertedWord} is a palindrome`
+                  } else {
+                        show.innerHTML = ''
+                        show.innerHTML = `<p style="color: #f00;">${convertedWord} is not a palindrome`
+                  }
+                  userInput.value = ''
+
+
+            }
+
+      })
+</script>
+
+</html>
